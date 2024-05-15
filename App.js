@@ -1,20 +1,92 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from "@react-navigation/native";
+import { StatusBar } from "expo-status-bar";
+import { StyleSheet } from "react-native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import AllGoals from "./screens/AllGoals";
+import Settings from "./screens/Settings";
+import AddGoal from "./screens/AddGoal";
+import { Feather } from "@expo/vector-icons";
+import * as NavigationBar from "expo-navigation-bar";
+import Colors from "./constants/Colors";
+import GoalContextProvider from "./store/goal-context";
 
-export default function App() {
+const Stack = createNativeStackNavigator();
+const BottomTabs = createBottomTabNavigator();
+
+NavigationBar.setBackgroundColorAsync(Colors.primary500);
+
+function BottomTabNavigator() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <BottomTabs.Navigator
+      screenOptions={{
+        headerStyle: {
+          backgroundColor: Colors.primary500,
+        },
+        tabBarStyle: {
+          backgroundColor: Colors.primary500,
+        },
+        tabBarInactiveTintColor: "#b9b9b9",
+        tabBarActiveTintColor: "white",
+      }}
+    >
+      <BottomTabs.Screen
+        name="AllGoals"
+        component={AllGoals}
+        options={{
+          title: "Your Goals",
+          tabBarLabel: "Home",
+          tabBarIcon: ({ size, color }) => {
+            return <Feather name="home" size={size} color={color} />;
+          },
+        }}
+      />
+      <BottomTabs.Screen
+        name="Settings"
+        component={Settings}
+        options={{
+          tabBarIcon: ({ size, color }) => {
+            return <Feather name="settings" size={size} color={color} />;
+          },
+        }}
+      />
+    </BottomTabs.Navigator>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  return (
+    <>
+      <StatusBar style="auto" />
+      <GoalContextProvider>
+        <NavigationContainer>
+          <Stack.Navigator
+            screenOptions={{
+              headerStyle: {
+                backgroundColor: Colors.primary500,
+              },
+            }}
+          >
+            <Stack.Screen
+              name="BottomTab"
+              component={BottomTabNavigator}
+              options={{
+                headerShown: false,
+              }}
+            />
+            <Stack.Screen
+              name="AddGoal"
+              component={AddGoal}
+              options={{
+                presentation: "modal",
+                title: "Manage Goal",
+              }}
+            />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </GoalContextProvider>
+    </>
+  );
+}
+
+const styles = StyleSheet.create();

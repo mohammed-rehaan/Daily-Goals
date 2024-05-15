@@ -1,0 +1,13 @@
+# Required
+
+[x] Format date on Home screen for each goal.
+[ ] Add a dynamic message like `Hi, Rehaan` on home screen header.
+[ ] Add user preference section on settings page.
+[ ] Add a toggle in App settings that can be used to enable auto deletion after certain period(Currently thinking of keeping it as deleting day 1 of each month).
+[ ] Add empty goal and empty task mockups.
+[ ] Display goals in decreasing order.
+[ ] Add logic for creating auto goal.
+
+# Optional
+
+[ ] Display a `complete` or `incomplete` tag on every goal beside the date.
