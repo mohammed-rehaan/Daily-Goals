@@ -1,7 +1,14 @@
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
+import {
+  addNewGoalToDB,
+  deleteGoalFromDB,
+  getGoalsFromDB,
+  updateGoalInDB,
+} from "../util/database";
 
 export const GoalContext = createContext({
   goals: [],
+  goalTemplate: {},
   addGoal: () => {},
   removeGoal: () => {},
   updateGoalTasks: () => {},
@@ -12,16 +19,25 @@ export const GoalContext = createContext({
 
 export default GoalContextProvider = ({ children }) => {
   const [goals, setGoals] = useState([]);
+  const [template, setTemplate] = useState({});
+
+  // Get goals from DB and set the goals array to the fetched goals when the app is executed for the first time.
+  useEffect(() => {
+    getGoalsFromDB().then((goals) => {
+      setGoals(goals);
+    });
+  }, []);
 
   function addGoalHandler(goal) {
-    setGoals((prevGoals) => [...prevGoals, goal]);
-    console.log("addGoalHandler");
+    setGoals((prevGoals) => [goal, ...prevGoals]);
+    addNewGoalToDB(goal);
   }
 
   function removeGoalHandler(goalId) {
     if (!goalId) return;
     setGoals((prevGoals) => prevGoals.filter((goal) => goal.id !== goalId));
     console.log("removeGoalHandler");
+    deleteGoalFromDB(goalId);
   }
 
   function updateGoalTasksHandler(goalId, task) {
@@ -33,6 +49,8 @@ export default GoalContextProvider = ({ children }) => {
       console.log("goal-context.js - No goal found with that ID");
     }
     console.log("updateGoalHandler");
+    console.log("Taskssssss", foundGoal);
+    updateGoalInDB(foundGoal);
   }
 
   function getTasks(goalId) {
@@ -50,7 +68,8 @@ export default GoalContextProvider = ({ children }) => {
     const findGoal = goals.find((goal) => goal.id === goalId);
     const findTask = findGoal.tasks.find((task) => task.id === taskId);
     findTask.checked = checkedVal;
-    console.log("checkTaskItemHandler");
+    console.log("checkTaskItemHandler", findGoal);
+    updateGoalInDB(findGoal);
   }
 
   function deleteTaskHandler(goalId, taskId) {
@@ -66,11 +85,20 @@ export default GoalContextProvider = ({ children }) => {
     extractedGoal.tasks = extractedGoal.tasks?.filter(
       (task) => task.id !== taskId
     );
+
+    console.log("EXTRACTED GOAL", extractedGoal);
+    updateGoalInDB(extractedGoal);
     setGoals((prevGoals) => {
       const updatedGoals = [...prevGoals];
       updatedGoals[goalIndex] = extractedGoal;
       return updatedGoals;
     });
+  }
+
+  // Pending, Will complete after adding Database.
+  function addGoalTemplate(goal) {
+    if (!goal) return;
+    setTemplate(goal);
   }
 
   const value = {
@@ -81,6 +109,7 @@ export default GoalContextProvider = ({ children }) => {
     getTasks: getTasks,
     checkTaskItemHandler: checkTaskItemHandler,
     deleteTaskHandler: deleteTaskHandler,
+    addGoalTemplate: addGoalTemplate,
   };
   return <GoalContext.Provider value={value}>{children}</GoalContext.Provider>;
 };

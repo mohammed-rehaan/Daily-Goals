@@ -2,12 +2,17 @@ import { View, Text, Switch, StyleSheet } from "react-native";
 import SettingsSection from "../UI/SettingsSection";
 import Button from "../UI/Button";
 import { useState } from "react";
+import { useNavigation } from "@react-navigation/native";
 
 const AppSettings = () => {
   const [autoGenerate, setAutoGenerate] = useState(false);
+  const navigation = useNavigation();
 
   const switchHandler = () => {
     setAutoGenerate((prevValue) => (prevValue ? false : true));
+  };
+  const templateHandler = () => {
+    navigation.navigate("AddGoal", { type: "template" });
   };
   return (
     <SettingsSection title="App Settings">
@@ -28,7 +33,7 @@ const AppSettings = () => {
       </View>
 
       <View style={styles.button}>
-        <Button>Add a Template</Button>
+        <Button onPress={templateHandler}>Add a Template</Button>
       </View>
     </SettingsSection>
   );

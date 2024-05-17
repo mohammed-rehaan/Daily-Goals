@@ -25,7 +25,9 @@ const TaskItem = ({ goalId, task }) => {
           color={checked ? Colors.primary700 : undefined}
         />
       )}
-      <Text style={[checked && styles.taskTitle]}>{task.title}</Text>
+      <Text style={[styles.taskTitle, checked && styles.taskTitleChecked]}>
+        {task.title}
+      </Text>
       {goalId && (
         <IconButton
           icon="trash"
@@ -50,12 +52,16 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     // backgroundColor: Colors.primary25,
   },
+  taskTitle: {
+    flex: 1,
+    marginHorizontal: 8,
+  },
+  taskTitleChecked: {
+    textDecorationLine: "line-through",
+  },
   checkbox: {
     height: 16,
     width: 16,
-  },
-  taskTitle: {
-    textDecorationLine: "line-through",
   },
 });
 

@@ -17,7 +17,7 @@ const GoalItem = ({ goal }) => {
     >
       <View style={styles.rootContainer}>
         <Text style={styles.title}>{goal.title}</Text>
-        <Text style={styles.date}>{formatDate(goal.id)}</Text>
+        <Text style={styles.date}>{formatDate(goal.date)}</Text>
       </View>
     </Pressable>
   );

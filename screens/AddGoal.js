@@ -1,4 +1,4 @@
-import { View, StyleSheet, Alert, FlatList } from "react-native";
+import { View, StyleSheet, Alert, FlatList, Image, Text } from "react-native";
 import TextInputWithButtons from "../components/UI/TextInputWithButtons";
 import IconButton from "../components/UI/IconButton";
 import { useContext, useEffect, useLayoutEffect, useState } from "react";
@@ -57,7 +57,7 @@ const AddGoal = ({ route, navigation }) => {
       return;
     }
 
-    const task = new Task(Date.now() + Math.random().toString(), val);
+    const task = new Task(Date.now() + Math.floor(Math.random() * 100000).toString(), val);
     // ========== For New Goal ==========
     if (!goalId) {
       setGoalTasks((prev) => [...prev, task]);
@@ -77,7 +77,12 @@ const AddGoal = ({ route, navigation }) => {
       return;
     }
     goalsCtx.addGoal(
-      new Goal(Date.now() + Math.random().toString(), newGoalTitle, goalTasks)
+      new Goal(
+        Date.now() + Math.floor(Math.random() * 100000).toString(),
+        newGoalTitle,
+        goalTasks,
+        Date.now()
+      )
     );
     navigation.goBack();
   }
@@ -87,7 +92,7 @@ const AddGoal = ({ route, navigation }) => {
     let prompt;
     Alert.alert(
       "Delete goal?",
-      "Are you sure you want to delete this goal. All the tasks will also be deleted",
+      "Are you sure you want to delete this goal. Any existing tasks will also be deleted.",
       [
         {
           text: "No",
@@ -107,6 +112,15 @@ const AddGoal = ({ route, navigation }) => {
 
   return (
     <View style={styles.container}>
+      {!tasks?.length > 0 && goalId && (
+        <View style={styles.noTasksContainer}>
+          <Image
+            source={require("./../assets/Images/NoTasks.png")}
+            style={styles.noTasksImage}
+          />
+          <Text style={styles.noTasksText}>Your task list is empty.</Text>
+        </View>
+      )}
       {!goalId && (
         <TextInputWithButtons
           label="Goal Title"
@@ -115,13 +129,15 @@ const AddGoal = ({ route, navigation }) => {
           placeholder="Ex: Fri, 25 May or Goal for Friday"
         />
       )}
-      <FlatList
-        data={tasks}
-        renderItem={(itemData) => (
-          <TaskItem task={itemData.item} goalId={goalId} />
-        )}
-        keyExtractor={(item) => item.id}
-      />
+      {tasks?.length > 0 && (
+        <FlatList
+          data={tasks}
+          renderItem={(itemData) => (
+            <TaskItem task={itemData.item} goalId={goalId} />
+          )}
+          keyExtractor={(item) => item.id}
+        />
+      )}
       {!showAddField && (
         <IconButton
           style={styles.button}
@@ -145,6 +161,7 @@ const AddGoal = ({ route, navigation }) => {
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
     paddingVertical: 8,
     paddingHorizontal: 16,
   },
@@ -152,6 +169,20 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderWidth: 1,
     paddingVertical: 4,
+  },
+  noTasksContainer: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  noTasksImage: {
+    height: 280,
+    width: 280,
+  },
+  noTasksText: {
+    textAlign: "center",
+    marginBottom: 24,
+    color: Colors.primary900,
   },
 });
 

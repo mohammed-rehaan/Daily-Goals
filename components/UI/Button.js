@@ -3,10 +3,11 @@ import React from "react";
 import IconButton from "./IconButton";
 import Colors from "../../constants/Colors";
 
-const Button = ({ children }) => {
+const Button = ({ children, onPress }) => {
   return (
     <Pressable
       style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+      onPress={onPress}
     >
       <View>
         <Text>{children}</Text>
