@@ -12,6 +12,21 @@ const AddGoal = ({ route, navigation }) => {
   const [newGoalTitle, setNewGoalTitle] = useState("");
   const [goalTasks, setGoalTasks] = useState([]);
   const [showAddField, setShowAddField] = useState(false);
+  const [isTemplate, setIsTemplate] = useState(false);
+
+  const template = route?.params?.template;
+  const mode = route?.params?.mode;
+  useEffect(() => {
+    if (template) {
+      if (mode === "Add") {
+        setIsTemplate(true);
+      } else if (mode === "Edit") {
+        setIsTemplate(true);
+        setTasks(goalsCtx?.goalTemplate?.tasks || []);
+        setNewGoalTitle(goalsCtx?.goalTemplate?.title || "");
+      }
+    }
+  }, [template, mode, goalsCtx]);
 
   const goalsCtx = useContext(GoalContext);
 
@@ -57,7 +72,10 @@ const AddGoal = ({ route, navigation }) => {
       return;
     }
 
-    const task = new Task(Date.now() + Math.floor(Math.random() * 100000).toString(), val);
+    const task = new Task(
+      Date.now() + Math.floor(Math.random() * 100000).toString(),
+      val
+    );
     // ========== For New Goal ==========
     if (!goalId) {
       setGoalTasks((prev) => [...prev, task]);
@@ -76,14 +94,18 @@ const AddGoal = ({ route, navigation }) => {
       );
       return;
     }
-    goalsCtx.addGoal(
-      new Goal(
-        Date.now() + Math.floor(Math.random() * 100000).toString(),
-        newGoalTitle,
-        goalTasks,
-        Date.now()
-      )
-    );
+    if (isTemplate) {
+      goalsCtx.addGoalTemplate({ title: newGoalTitle, tasks: tasks });
+    } else {
+      goalsCtx.addGoal(
+        new Goal(
+          Date.now() + Math.floor(Math.random() * 100000).toString(),
+          newGoalTitle,
+          goalTasks,
+          Date.now()
+        )
+      );
+    }
     navigation.goBack();
   }
 
@@ -123,7 +145,12 @@ const AddGoal = ({ route, navigation }) => {
       )}
       {!goalId && (
         <TextInputWithButtons
-          label="Goal Title"
+          value={newGoalTitle}
+          label={`${
+            isTemplate
+              ? "Template Title (This'll be the Goal Title)"
+              : "Goal Title"
+          } `}
           getTextInputValue={setNewGoalTitle}
           buttons={false}
           placeholder="Ex: Fri, 25 May or Goal for Friday"

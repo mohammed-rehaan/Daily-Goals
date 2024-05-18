@@ -2,7 +2,7 @@ import { View, Text, TextInput, StyleSheet } from "react-native";
 import IconButton from "./IconButton";
 import Label from "./Label";
 import Colors from "../../constants/Colors";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const TextInputWithButtons = ({
   confirmHandler,
@@ -11,9 +11,18 @@ const TextInputWithButtons = ({
   buttons = true, // Defaults to true
   getTextInputValue = () => {}, // Defaults to empty function
   placeholder = "",
+  value = "",
 }) => {
   const [inputValue, setInputValue] = useState("");
+
+  useEffect(() => {
+    if (inputValue === "") {
+      setInputValue(value);
+    }
+  }, [value]);
+
   function textChangeHandler(val) {
+    console.log("HAndler", val);
     setInputValue(val);
     // This below function can be used to get the value inside the parent if there are no buttons rendered(In which case the handlers wont execute).
     getTextInputValue(val);
@@ -25,6 +34,7 @@ const TextInputWithButtons = ({
         style={styles.textInput}
         onChangeText={textChangeHandler}
         placeholder={placeholder}
+        value={inputValue}
       />
       {buttons && (
         <View style={styles.buttonContainer}>

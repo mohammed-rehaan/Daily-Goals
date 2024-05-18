@@ -9,17 +9,21 @@ import {
 export const GoalContext = createContext({
   goals: [],
   goalTemplate: {},
+  createGoalAutomatically: false,
   addGoal: () => {},
   removeGoal: () => {},
   updateGoalTasks: () => {},
   getTasks: () => {},
   checkTaskItemHandler: () => {},
   deleteTaskHandler: () => {},
+  addGoalTemplate: () => {},
+  setAutoCreateGoal: () => {},
 });
 
 export default GoalContextProvider = ({ children }) => {
   const [goals, setGoals] = useState([]);
-  const [template, setTemplate] = useState({});
+  const [template, setTemplate] = useState();
+  const [createGoalAutomatically, setCreateGoalAutomatically] = useState(false);
 
   // Get goals from DB and set the goals array to the fetched goals when the app is executed for the first time.
   useEffect(() => {
@@ -99,10 +103,17 @@ export default GoalContextProvider = ({ children }) => {
   function addGoalTemplate(goal) {
     if (!goal) return;
     setTemplate(goal);
+    console.log("template", goal);
+  }
+
+  function setAutoCreateGoal(val) {
+    setCreateGoalAutomatically(val);
   }
 
   const value = {
     goals: goals,
+    goalTemplate: template,
+    createGoalAutomatically: createGoalAutomatically,
     addGoal: addGoalHandler,
     removeGoal: removeGoalHandler,
     updateGoalTasks: updateGoalTasksHandler,
@@ -110,6 +121,7 @@ export default GoalContextProvider = ({ children }) => {
     checkTaskItemHandler: checkTaskItemHandler,
     deleteTaskHandler: deleteTaskHandler,
     addGoalTemplate: addGoalTemplate,
+    setAutoCreateGoal: setAutoCreateGoal,
   };
   return <GoalContext.Provider value={value}>{children}</GoalContext.Provider>;
 };
