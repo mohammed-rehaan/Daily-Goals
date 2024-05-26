@@ -6,6 +6,7 @@ import { Goal, Task } from "../models/Models";
 import { GoalContext } from "../store/goal-context";
 import Colors from "../constants/Colors";
 import TaskItem from "../components/GoalsScreen/TaskItem";
+import { getUniqueId } from "../util/randomIds";
 
 const AddGoal = ({ route, navigation }) => {
   const goalId = route.params?.goalId;
@@ -23,6 +24,7 @@ const AddGoal = ({ route, navigation }) => {
       } else if (mode === "Edit") {
         setIsTemplate(true);
         setTasks(goalsCtx?.goalTemplate?.tasks || []);
+        setGoalTasks(goalsCtx?.goalTemplate?.tasks || []);
         setNewGoalTitle(goalsCtx?.goalTemplate?.title || "");
       }
     }
@@ -71,11 +73,7 @@ const AddGoal = ({ route, navigation }) => {
       Alert.alert("Empty Title!", "Task title cannot be empty");
       return;
     }
-
-    const task = new Task(
-      Date.now() + Math.floor(Math.random() * 100000).toString(),
-      val
-    );
+    const task = new Task(getUniqueId(), val);
     // ========== For New Goal ==========
     if (!goalId) {
       setGoalTasks((prev) => [...prev, task]);
@@ -95,15 +93,11 @@ const AddGoal = ({ route, navigation }) => {
       return;
     }
     if (isTemplate) {
-      goalsCtx.addGoalTemplate({ title: newGoalTitle, tasks: tasks });
+      console.log("TEMPLATE TASKS", tasks);
+      goalsCtx.addGoalTemplate({ title: newGoalTitle, tasks: goalTasks });
     } else {
       goalsCtx.addGoal(
-        new Goal(
-          Date.now() + Math.floor(Math.random() * 100000).toString(),
-          newGoalTitle,
-          goalTasks,
-          Date.now()
-        )
+        new Goal(getUniqueId(), newGoalTitle, goalTasks, Date.now())
       );
     }
     navigation.goBack();
@@ -160,7 +154,12 @@ const AddGoal = ({ route, navigation }) => {
         <FlatList
           data={tasks}
           renderItem={(itemData) => (
-            <TaskItem task={itemData.item} goalId={goalId} />
+            <TaskItem
+              task={itemData.item}
+              goalId={goalId}
+              setTasksHandler={setTasks}
+              setGoalTasksHandler={setGoalTasks}
+            />
           )}
           keyExtractor={(item) => item.id}
         />

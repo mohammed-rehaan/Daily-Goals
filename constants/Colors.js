@@ -6,5 +6,9 @@ export default Colors = {
   primary500: "#A997DF",
   primary700: "#8779b2",
   primary900: "#655b86",
+
+  error75: "#e6a4a4",
+  error150: "#d97777",
+  error300: "#cd4949",
   error: "#c01c1c",
 };

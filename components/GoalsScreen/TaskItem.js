@@ -5,7 +5,7 @@ import Colors from "../../constants/Colors";
 import IconButton from "../UI/IconButton";
 import Checkbox from "expo-checkbox";
 
-const TaskItem = ({ goalId, task }) => {
+const TaskItem = ({ goalId, task, setTasksHandler, setGoalTasksHandler }) => {
   const goalsCtx = useContext(GoalContext);
   const [checked, setChecked] = useState(task.checked);
   function handleCheckItem(isChecked) {
@@ -13,6 +13,16 @@ const TaskItem = ({ goalId, task }) => {
     goalsCtx.checkTaskItemHandler(goalId, task.id, isChecked);
   }
   function handleDeleteItem() {
+    if (!goalId) {
+      setTasksHandler((prevTasks) => {
+        return prevTasks.filter((singleTask) => singleTask.id !== task.id);
+      });
+      setGoalTasksHandler((prevTasks) => {
+        return prevTasks.filter((singleTask) => singleTask.id !== task.id);
+      });
+      // goalsCtx.deleteTaskHandler("template", null, task.id);
+      return;
+    }
     goalsCtx.deleteTaskHandler(goalId, task.id);
   }
   return (
@@ -28,7 +38,7 @@ const TaskItem = ({ goalId, task }) => {
       <Text style={[styles.taskTitle, checked && styles.taskTitleChecked]}>
         {task.title}
       </Text>
-      {goalId && (
+      {task.id && (
         <IconButton
           icon="trash"
           size={18}

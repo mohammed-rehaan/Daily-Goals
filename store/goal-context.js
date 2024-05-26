@@ -2,14 +2,17 @@ import { createContext, useEffect, useState } from "react";
 import {
   addNewGoalToDB,
   deleteGoalFromDB,
+  getGoalTemplate,
   getGoalsFromDB,
+  setGoalTemplate,
   updateGoalInDB,
 } from "../util/database";
+import { Goal } from "../models/Models";
+import { getUniqueId } from "../util/randomIds";
 
 export const GoalContext = createContext({
   goals: [],
   goalTemplate: {},
-  createGoalAutomatically: false,
   addGoal: () => {},
   removeGoal: () => {},
   updateGoalTasks: () => {},
@@ -17,18 +20,24 @@ export const GoalContext = createContext({
   checkTaskItemHandler: () => {},
   deleteTaskHandler: () => {},
   addGoalTemplate: () => {},
-  setAutoCreateGoal: () => {},
+  deleteGoalTemplate: () => {},
+  createGoalFromTemplate: () => {},
 });
 
 export default GoalContextProvider = ({ children }) => {
   const [goals, setGoals] = useState([]);
   const [template, setTemplate] = useState();
-  const [createGoalAutomatically, setCreateGoalAutomatically] = useState(false);
 
   // Get goals from DB and set the goals array to the fetched goals when the app is executed for the first time.
   useEffect(() => {
+    // Setting goals initially
     getGoalsFromDB().then((goals) => {
       setGoals(goals);
+    });
+
+    // Setting Template initially
+    getGoalTemplate().then((goalTemplate) => {
+      setTemplate(goalTemplate);
     });
   }, []);
 
@@ -52,8 +61,6 @@ export default GoalContextProvider = ({ children }) => {
     } else {
       console.log("goal-context.js - No goal found with that ID");
     }
-    console.log("updateGoalHandler");
-    console.log("Taskssssss", foundGoal);
     updateGoalInDB(foundGoal);
   }
 
@@ -72,11 +79,11 @@ export default GoalContextProvider = ({ children }) => {
     const findGoal = goals.find((goal) => goal.id === goalId);
     const findTask = findGoal.tasks.find((task) => task.id === taskId);
     findTask.checked = checkedVal;
-    console.log("checkTaskItemHandler", findGoal);
     updateGoalInDB(findGoal);
   }
 
   function deleteTaskHandler(goalId, taskId) {
+    // Deleting tasks from the actual goal.
     if (!goalId || !taskId) {
       console.log("Empty goal or task Id");
       return;
@@ -85,12 +92,9 @@ export default GoalContextProvider = ({ children }) => {
 
     const goalIndex = goals.findIndex((goal) => goal.id === goalId);
     const extractedGoal = goals[goalIndex];
-    setGoals((prevGoals) => prevGoals.splice(goalIndex, 1));
     extractedGoal.tasks = extractedGoal.tasks?.filter(
       (task) => task.id !== taskId
     );
-
-    console.log("EXTRACTED GOAL", extractedGoal);
     updateGoalInDB(extractedGoal);
     setGoals((prevGoals) => {
       const updatedGoals = [...prevGoals];
@@ -99,21 +103,30 @@ export default GoalContextProvider = ({ children }) => {
     });
   }
 
-  // Pending, Will complete after adding Database.
   function addGoalTemplate(goal) {
     if (!goal) return;
     setTemplate(goal);
-    console.log("template", goal);
+    setGoalTemplate(goal);
   }
 
-  function setAutoCreateGoal(val) {
-    setCreateGoalAutomatically(val);
+  function deleteGoalTemplate() {
+    setCreateGoalAutomatically(false);
+    setTemplate({});
+    setGoalTemplate({});
   }
 
+  function createGoalFromTemplate() {
+    const newGoal = new Goal(
+      getUniqueId(),
+      template?.title,
+      template?.tasks,
+      Date.now()
+    );
+    addGoalHandler(newGoal);
+  }
   const value = {
     goals: goals,
     goalTemplate: template,
-    createGoalAutomatically: createGoalAutomatically,
     addGoal: addGoalHandler,
     removeGoal: removeGoalHandler,
     updateGoalTasks: updateGoalTasksHandler,
@@ -121,7 +134,8 @@ export default GoalContextProvider = ({ children }) => {
     checkTaskItemHandler: checkTaskItemHandler,
     deleteTaskHandler: deleteTaskHandler,
     addGoalTemplate: addGoalTemplate,
-    setAutoCreateGoal: setAutoCreateGoal,
+    deleteGoalTemplate: deleteGoalTemplate,
+    createGoalFromTemplate: createGoalFromTemplate,
   };
   return <GoalContext.Provider value={value}>{children}</GoalContext.Provider>;
 };

@@ -22,7 +22,6 @@ const TextInputWithButtons = ({
   }, [value]);
 
   function textChangeHandler(val) {
-    console.log("HAndler", val);
     setInputValue(val);
     // This below function can be used to get the value inside the parent if there are no buttons rendered(In which case the handlers wont execute).
     getTextInputValue(val);

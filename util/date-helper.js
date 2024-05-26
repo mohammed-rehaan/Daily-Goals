@@ -7,3 +7,10 @@ export const formatDate = (currentDate) => {
 
   return formattedDate.format(currentDate);
 };
+
+export const formatTime = (currentDate) => {
+  const formattedTime = new Intl.DateTimeFormat("en-GB", {
+    timeStyle: "medium",
+  });
+  return formattedTime.format(currentDate);
+};

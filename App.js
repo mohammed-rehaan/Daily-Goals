@@ -1,6 +1,6 @@
 import { NavigationContainer } from "@react-navigation/native";
 import { StatusBar } from "expo-status-bar";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet } from "react-native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import AllGoals from "./screens/AllGoals";
@@ -9,8 +9,8 @@ import AddGoal from "./screens/AddGoal";
 import { Feather } from "@expo/vector-icons";
 import * as NavigationBar from "expo-navigation-bar";
 import Colors from "./constants/Colors";
-import GoalContextProvider from "./store/goal-context";
-import { useCallback, useEffect, useState } from "react";
+import GoalContextProvider, { GoalContext } from "./store/goal-context";
+import { useEffect } from "react";
 import { getGoalsFromDB, init } from "./util/database";
 import * as SplashScreen from "expo-splash-screen";
 
@@ -64,7 +64,6 @@ export default function App() {
       try {
         await SplashScreen.preventAutoHideAsync();
         await init();
-        await getGoalsFromDB();
         SplashScreen.hideAsync();
       } catch (err) {
         console.log("In App.js", err);

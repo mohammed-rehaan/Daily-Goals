@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet, Pressable } from "react-native";
 import Colors from "../../constants/Colors";
 import { useNavigation } from "@react-navigation/native";
-import { formatDate } from "../../util/date-helper";
+import { formatDate, formatTime } from "../../util/date-helper";
 
 const GoalItem = ({ goal }) => {
   const navigation = useNavigation();
@@ -17,7 +17,12 @@ const GoalItem = ({ goal }) => {
     >
       <View style={styles.rootContainer}>
         <Text style={styles.title}>{goal.title}</Text>
-        <Text style={styles.date}>{formatDate(goal.date)}</Text>
+        <View>
+          <Text style={styles.date}>
+            {formatDate(goal.date)} &#65293; {formatTime(goal.date)}
+          </Text>
+          {/* <Text style={styles.date}>{formatTime(goal.date)}</Text> */}
+        </View>
       </View>
     </Pressable>
   );
