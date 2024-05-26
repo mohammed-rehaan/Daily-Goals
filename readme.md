@@ -3,7 +3,7 @@
 - [x] Format date on Home screen for each goal.
 - [ ] Add user preference section on settings page.
 - [ ] Add a dynamic message like `Hi, Rehaan` on home screen header.
-- [ ] ~Add a toggle in App settings that can be used to enable auto deletion after certain period(Currently thinking of keeping it as deleting on day 1 of each month).(Cant be done, No CRON job packages available) ~
+- [ ] ~Add a toggle in App settings that can be used to enable auto deletion after certain period(Currently thinking of keeping it as deleting on day 1 of each month).~ (Cant be done, No CRON job packages available)
 - [x] Add empty goal and empty task mockups.
 - [x] Display goals in decreasing order.
 - [x] Add logic for creating auto goal.
