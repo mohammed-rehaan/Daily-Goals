@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Daily-Goals",
+    "name": "Daily Goals",
     "slug": "Daily-Goals",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -18,10 +18,18 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "package": "com.r_ehaan.DailyGoals"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "3f141f55-d7cd-4d2f-8e83-ff74d4d96271"
+      }
     }
   }
 }
