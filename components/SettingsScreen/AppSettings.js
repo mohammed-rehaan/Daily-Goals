@@ -16,11 +16,6 @@ const AppSettings = () => {
 
   useEffect(() => {
     if (Object.keys(goalsCtx?.goalTemplate || {}).length > 0) {
-      console.log(
-        "APP SETTINGS",
-        goalsCtx.goalTemplate,
-        (Object.keys(goalsCtx?.goalTemplate) || -1) > 0
-      );
       setTemplateText("Edit");
     } else {
       setTemplateText("Add");
@@ -38,7 +33,7 @@ const AppSettings = () => {
     goalsCtx.createGoalFromTemplate();
     Alert.alert(
       "Goal Created",
-      "A new goal based on the added template has been created"
+      "A new goal based on the added template has been successfully created."
     );
   };
 
@@ -46,18 +41,40 @@ const AppSettings = () => {
     navigation.navigate("AddGoal", { template: true, mode: templateText });
   };
   const deleteTemplateHandler = () => {
-    goalsCtx.deleteGoalTemplate();
+    Alert.alert(
+      "Delete Template",
+      "Are you sure you want to delete the template.",
+      [
+        {
+          text: "No",
+          style: "cancel",
+        },
+        {
+          text: "Yes",
+          style: "default",
+          onPress: () => {
+            goalsCtx.deleteGoalTemplate();
+          },
+        },
+      ]
+    );
   };
   return (
     <SettingsSection title="App Settings">
-      <View>
+      <View style={styles.container}>
         <View>
           <View style={styles.autoGoalMain}>
             <Text style={styles.autoGoalMainText}>
               Create Goal from template
             </Text>
             <View style={styles.addGoalButtonContainer}>
-              <IconButton icon="plus" size={24} onPress={createGoalHandler} />
+              <IconButton
+                icon="trash"
+                size={20}
+                color={templateText === "Edit" ? Colors.error : "#aaa"}
+                onPress={deleteTemplateHandler}
+                disabled={templateText === "Edit" ? false : true}
+              />
             </View>
           </View>
           <Text style={styles.autoGoalSubtitle}>
@@ -66,17 +83,12 @@ const AppSettings = () => {
           </Text>
         </View>
 
-        <View style={styles.button}>
+        <View style={styles.buttonRow1}>
           <Button onPress={templateHandler}>{templateText} Template</Button>
           {templateText === "Edit" && (
-            <Button mode="error" onPress={deleteTemplateHandler}>
-              Delete Template
-            </Button>
+            <Button onPress={createGoalHandler}>Create Goal</Button>
           )}
         </View>
-      </View>
-      <View>
-        <Text>Set template title to todays date</Text>
       </View>
     </SettingsSection>
   );
@@ -98,16 +110,15 @@ const styles = StyleSheet.create({
   },
   addGoalButtonContainer: {
     margin: 8,
-    paddingVertical: 2,
-    paddingHorizontal: 12,
-    borderWidth: 1,
-    borderColor: Colors.primary500,
-    borderRadius: 8,
+    padding: 2,
   },
-  button: {
+  buttonRow1: {
     alignItems: "flex-start",
     flexDirection: "row",
     justifyContent: "flex-start",
+  },
+  createGoalButton: {
+    marginTop: 0,
   },
 });
 

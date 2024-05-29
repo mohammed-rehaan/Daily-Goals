@@ -67,7 +67,6 @@ export default GoalContextProvider = ({ children }) => {
   function getTasks(goalId) {
     if (!goalId) return;
     const tasks = goals.find((goal) => goal.id === goalId)?.tasks;
-    console.log("getTasks", tasks);
     return tasks;
   }
 
@@ -110,16 +109,20 @@ export default GoalContextProvider = ({ children }) => {
   }
 
   function deleteGoalTemplate() {
-    setCreateGoalAutomatically(false);
     setTemplate({});
     setGoalTemplate({});
   }
 
   function createGoalFromTemplate() {
+    const tasks = template?.tasks.map(task=>{
+      const newTask={...task, checked: false}
+      return newTask
+    })
+    
     const newGoal = new Goal(
       getUniqueId(),
       template?.title,
-      template?.tasks,
+      tasks,
       Date.now()
     );
     addGoalHandler(newGoal);

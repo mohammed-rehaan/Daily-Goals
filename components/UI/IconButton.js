@@ -1,11 +1,12 @@
-import { Pressable, StyleSheet, Text } from "react-native";
+import { Pressable, StyleSheet } from "react-native";
 import { Feather } from "@expo/vector-icons";
 
-const IconButton = ({ icon, size, color, style, onPress }) => {
+const IconButton = ({ icon, size, color, style, onPress, disabled }) => {
   return (
     <Pressable
       style={({ pressed }) => [styles.button, style, pressed && styles.pressed]}
       onPress={onPress}
+      disabled={disabled}
     >
       <Feather name={icon} size={size} color={color} />
     </Pressable>

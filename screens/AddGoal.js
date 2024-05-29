@@ -14,6 +14,7 @@ const AddGoal = ({ route, navigation }) => {
   const [goalTasks, setGoalTasks] = useState([]);
   const [showAddField, setShowAddField] = useState(false);
   const [isTemplate, setIsTemplate] = useState(false);
+  const [tasks, setTasks] = useState([]);
 
   const template = route?.params?.template;
   const mode = route?.params?.mode;
@@ -28,11 +29,10 @@ const AddGoal = ({ route, navigation }) => {
         setNewGoalTitle(goalsCtx?.goalTemplate?.title || "");
       }
     }
-  }, [template, mode, goalsCtx]);
+  }, [template, mode, goalsCtx?.goalTemplate]);
 
   const goalsCtx = useContext(GoalContext);
 
-  const [tasks, setTasks] = useState([]);
   useEffect(() => {
     if (goalId) {
       setTasks(goalsCtx.getTasks(goalId));
@@ -93,7 +93,6 @@ const AddGoal = ({ route, navigation }) => {
       return;
     }
     if (isTemplate) {
-      console.log("TEMPLATE TASKS", tasks);
       goalsCtx.addGoalTemplate({ title: newGoalTitle, tasks: goalTasks });
     } else {
       goalsCtx.addGoal(
@@ -104,7 +103,6 @@ const AddGoal = ({ route, navigation }) => {
   }
 
   function deleteGoalHandler() {
-    console.log("Delete Test Prompt");
     let prompt;
     Alert.alert(
       "Delete goal?",

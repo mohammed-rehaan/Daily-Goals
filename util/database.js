@@ -14,7 +14,7 @@ export async function init() {
       )`
     );
     await getGoalsFromDB();
-    console.log("DB INIT", database);
+    console.log("DB INIT");
     return result;
   } catch (err) {
     console.log("err", err);
@@ -39,7 +39,7 @@ export async function getGoalsFromDB() {
   const fetchedGoals = [];
   for (const row of allGoals) {
     // Unshift adds item to the start of the array, so the recent item is added first instead of last
-    fetchedGoals.unshift(
+    fetchedGoals.push(
       new Goal(row.id, row.goalTitle, JSON.parse(row.tasks), row.date)
     );
   }

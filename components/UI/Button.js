@@ -1,12 +1,12 @@
 import { View, Text, Pressable, StyleSheet } from "react-native";
 import React from "react";
-import IconButton from "./IconButton";
 import Colors from "../../constants/Colors";
 
-const Button = ({ children, onPress, mode }) => {
+const Button = ({ children, onPress, mode, style }) => {
   return (
     <Pressable
       style={({ pressed }) => [
+        style,
         styles.button,
         pressed && styles.pressed,
         mode === "error" ? styles.error : styles.default,
