@@ -9,7 +9,7 @@
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#05001E"
+      "backgroundColor": "#A997DF"
     },
     "ios": {
       "supportsTablet": true
