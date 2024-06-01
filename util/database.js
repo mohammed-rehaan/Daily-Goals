@@ -36,6 +36,7 @@ export async function addNewGoalToDB(goal) {
 
 export async function getGoalsFromDB() {
   const allGoals = await database?.getAllAsync("SELECT * FROM dailyGoals");
+  console.log("ALL GOALS", allGoals?.sort((a,b)=>b.date - a.date))
   const fetchedGoals = [];
   for (const row of allGoals) {
     // Unshift adds item to the start of the array, so the recent item is added first instead of last
@@ -43,7 +44,7 @@ export async function getGoalsFromDB() {
       new Goal(row.id, row.goalTitle, JSON.parse(row.tasks), row.date)
     );
   }
-  return fetchedGoals;
+  return fetchedGoals?.sort((a,b)=>b.date - a.date);
 }
 
 export async function updateGoalInDB(goal) {
