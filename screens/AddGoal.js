@@ -1,11 +1,19 @@
-import { View, StyleSheet, Alert, FlatList, Image, Text } from "react-native";
-import TextInputWithButtons from "../components/UI/TextInputWithButtons";
-import IconButton from "../components/UI/IconButton";
 import { useContext, useEffect, useLayoutEffect, useState } from "react";
+import {
+  Alert,
+  FlatList,
+  Image,
+  KeyboardAvoidingView,
+  StyleSheet,
+  Text,
+  View
+} from "react-native";
+import TaskItem from "../components/GoalsScreen/TaskItem";
+import IconButton from "../components/UI/IconButton";
+import TextInputWithButtons from "../components/UI/TextInputWithButtons";
+import Colors from "../constants/Colors";
 import { Goal, Task } from "../models/Models";
 import { GoalContext } from "../store/goal-context";
-import Colors from "../constants/Colors";
-import TaskItem from "../components/GoalsScreen/TaskItem";
 import { getUniqueId } from "../util/randomIds";
 
 const AddGoal = ({ route, navigation }) => {
@@ -125,61 +133,67 @@ const AddGoal = ({ route, navigation }) => {
   }
 
   return (
-    <View style={styles.container}>
-      {!tasks?.length > 0 && goalId && (
-        <View style={styles.noTasksContainer}>
-          <Image
-            source={require("./../assets/Images/NoTasks.png")}
-            style={styles.noTasksImage}
-          />
-          <Text style={styles.noTasksText}>Your task list is empty.</Text>
-        </View>
-      )}
-      {!goalId && (
-        <TextInputWithButtons
-          value={newGoalTitle}
-          label={`${
-            isTemplate
-              ? "Template Title (This'll be the Goal Title)"
-              : "Goal Title"
-          } `}
-          getTextInputValue={setNewGoalTitle}
-          buttons={false}
-          placeholder="Ex: Fri, 25 May or Goal for Friday"
-        />
-      )}
-      {tasks?.length > 0 && (
-        <FlatList
-          data={tasks}
-          renderItem={(itemData) => (
-            <TaskItem
-              task={itemData.item}
-              goalId={goalId}
-              setTasksHandler={setTasks}
-              setGoalTasksHandler={setGoalTasks}
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior="padding"
+      keyboardVerticalOffset={100}
+    >
+      <View style={styles.container}>
+        {!tasks?.length > 0 && goalId && (
+          <View style={styles.noTasksContainer}>
+            <Image
+              source={require("./../assets/Images/NoTasks.png")}
+              style={styles.noTasksImage}
             />
-          )}
-          keyExtractor={(item) => item.id}
-        />
-      )}
-      {!showAddField && (
-        <IconButton
-          style={styles.button}
-          icon="plus"
-          size={24}
-          onPress={() => {
-            setShowAddField((prevValue) => (prevValue ? false : true));
-          }}
-        />
-      )}
-      {showAddField && (
-        <TextInputWithButtons
-          label="Add Task"
-          cancelHandler={() => setShowAddField(false)}
-          confirmHandler={confirmHandler}
-        />
-      )}
-    </View>
+            <Text style={styles.noTasksText}>Your task list is empty.</Text>
+          </View>
+        )}
+        {!goalId && (
+          <TextInputWithButtons
+            value={newGoalTitle}
+            label={`${
+              isTemplate
+                ? "Template Title (This'll be the Goal Title)"
+                : "Goal Title"
+            } `}
+            getTextInputValue={setNewGoalTitle}
+            buttons={false}
+            placeholder="Ex: Fri, 25 May or Goal for Friday"
+          />
+        )}
+        {tasks?.length > 0 && (
+          <FlatList
+            data={tasks}
+            renderItem={(itemData) => (
+              <TaskItem
+                task={itemData.item}
+                goalId={goalId}
+                setTasksHandler={setTasks}
+                setGoalTasksHandler={setGoalTasks}
+              />
+            )}
+            keyExtractor={(item) => item.id}
+          />
+        )}
+        {!showAddField && (
+          <IconButton
+            style={styles.button}
+            icon="plus"
+            size={24}
+            onPress={() => {
+              setShowAddField((prevValue) => (prevValue ? false : true));
+            }}
+          />
+        )}
+        {showAddField && (
+          <TextInputWithButtons
+            label="Add Task"
+            cancelHandler={() => setShowAddField(false)}
+            confirmHandler={confirmHandler}
+          />
+        )}
+      </View>
+    </KeyboardAvoidingView>
   );
 };
 
