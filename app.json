@@ -2,7 +2,7 @@
   "expo": {
     "name": "Daily Goals",
     "slug": "Daily-Goals",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -19,7 +19,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "versionCode": 3,
+      "versionCode": 4,
       "package": "com.r_ehaan.DailyGoals"
     },
     "web": {
